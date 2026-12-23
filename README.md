@@ -1,132 +1,89 @@
-# 💪 B14-A6-Fit Log
+# FitLog
 
-FitLog is a dark, focused workout library and daily workout planning application built with Next.js.
+**A workout library with a daily plan.** Browse exercises, open one to see how it is done, and build today's session of up to five workouts.
 
-Users can browse workouts from the FitLog API, open detailed workout pages, add workouts to today's plan, save workouts for later, and manage their daily workout list from the My Plan page.
+| | |
+|---|---|
+| Live site | https://ph-assn-6-fit-log.vercel.app |
+| Built for | Programming Hero, Batch 14, Assignment 6 |
 
----
+![FitLog home page](docs/screenshots/home.webp)
 
-## 🔗 Project Links
+**Contents:** [How it works](#how-it-works) · [Features](#features) · [Screens](#screens) · [Architecture](#architecture) · [Run it locally](#run-it-locally) · [Project structure](#project-structure)
 
-- **Live Link:** Add your deployed URL here
-- **GitHub Repository:** Add your GitHub repository URL here
+## How it works
 
----
+```mermaid
+flowchart LR
+  L[Workout library] --> D[Workout details]
+  D --> P{Add to plan}
+  P -- fewer than 5 --> T[Today's plan]
+  P -- already 5 --> X[Limit notice]
+  D --> S[Saved for later]
+  T --> M[My Plan<br/>totals, sorting, done]
+  S --> M
+```
 
-## ✨ Features
+## Features
 
-### 1. Workout Library
+- **Library:** cards with muscle groups, equipment, duration, calories and rating
+- **Details:** difficulty, sets, reps and step-by-step instructions
+- **Today's plan:** at most five workouts, no duplicates, with live totals for exercises, minutes and calories
+- **Saved list:** keep workouts for another day
+- **Sorting:** by duration, calories or rating
+- **Feedback:** counters in the navbar, toasts, a loading state, an empty state and a custom 404 page
 
-- Displays all workouts provided by the FitLog API.
-- Responsive 3-column workout grid on large screens.
-- Each workout card includes:
-  - Workout image
-  - Muscle-group/category tags
-  - Workout name
-  - Equipment
-  - Duration
-  - Calories
-  - Rating
+## Screens
 
-### 2. Workout Details
+| Workout details | My Plan |
+|---|---|
+| ![Barbell bench press details](docs/screenshots/workout-details.webp) | ![Empty plan page with totals](docs/screenshots/my-plan.webp) |
 
-Each workout has a dedicated detail page containing:
+## Architecture
 
-- Large workout image
-- Workout name
-- Description
-- Muscle-group tags
-- Equipment
-- Difficulty
-- Sets
-- Reps
-- Duration
-- Calories
-- Rating
-- Step-by-step instructions
+```mermaid
+flowchart TD
+  API[FitLog API] --> LIB[Library page]
+  API --> DET[Details page]
+  subgraph App[Next.js app]
+    LIB --> CTX[FitLogContext<br/>plan and saved lists]
+    DET --> CTX
+    CTX --> NAV[Navbar counters]
+    CTX --> PLAN[My Plan page]
+    CTX --> TOAST[Toasts]
+  end
+```
 
-### 3. Today's Workout Plan
+One React context holds the plan and saved lists, so every page shows the same numbers. The lists live in memory and reset when the page is reloaded.
 
-Users can add workouts to their daily plan.
+Workouts come from `https://api.abcz.workers.dev/api/fitlog`.
 
-- Plan counter updates in the navbar.
-- Maximum of five workouts can be added.
-- Exercises, total minutes, and total calories update dynamically.
-- Users can view workout details from the plan.
-- Users can mark workouts as completed.
-- Users can remove workouts from the plan.
+## Tech stack
 
-### 4. Save Workouts for Later
+Next.js (App Router), React, TypeScript, Tailwind CSS.
 
-Users can save workouts for later.
+## Run it locally
 
-- Saved counter updates in the navbar.
-- Saved workouts appear in the Saved tab.
-- Saved workouts can be removed.
-- Users receive feedback through toast notifications.
+No environment variables are needed.
 
-### 5. Toast Notifications
+```bash
+git clone https://github.com/TanimSec/PH-ASSN-6_FIT-LOG.git
+cd PH-ASSN-6_FIT-LOG
+npm install
+npm run dev      # http://localhost:3000
+```
 
-The application provides toast feedback for important actions, including:
-
-- Workout added to today's plan
-- Workout saved
-- Workout already saved
-- Workout already in today's plan
-- Plan limit reached
-- Workout marked as done
-- Workout removed from today's plan
-- Workout removed from saved
-
-### 6. My Plan Dashboard
-
-The `/my-plan` page provides:
-
-- Today's Plan tab
-- Saved tab
-- Exercises metric
-- Total minutes metric
-- Total calories metric
-- Workout sorting by:
-  - Duration
-  - Calories
-  - Rating
-- Empty state when no workouts are available
-
-### 7. Responsive Design
-
-The application is designed to work across:
-
-- Mobile
-- Tablet
-- Desktop
-
-The workout grid, hero section, navigation, workout details, and My Plan layout adapt to different screen sizes.
-
-### 8. Custom 404 Page
-
-A custom 404 page is included for unknown or invalid routes.
-
-### 9. Loading State
-
-The home page displays a loading state while workout data is being fetched from the API.
-
----
-
-## 🛠️ Technologies Used
-
-- **Next.js** — Application framework
-- **Next.js App Router** — Page routing and layouts
-- **TypeScript** — Type-safe development
-- **Tailwind CSS** — Styling and responsive design
-- **Next Image** — Optimized image rendering
-- **FitLog API** — Workout data source
-
----
-
-## 🔌 API
-
-### All Workouts
+## Project structure
 
 ```text
-https://api.abcz.workers.dev/api/fitlog
+src/
+  app/          home, workouts/[id], my-plan, 404
+  components/   hero, library, cards, actions, navbar, toast
+  context/      FitLogContext: plan and saved state
+  types/        workout type
+UI/             Figma and Penpot design files
+```
+
+## Contact
+
+Made by **Tasnim Rahman Tanim** · [GitHub](https://github.com/TanimSec) · [LinkedIn](https://www.linkedin.com/in/contacttasnimrahmantanim)
